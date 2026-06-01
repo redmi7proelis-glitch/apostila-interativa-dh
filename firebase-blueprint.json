@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "StudentProgress": {
+      "title": "StudentProgress",
+      "description": "Records the course completion evolution, mock exam score, and certificate issuance parameters for a specific student.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique record identifier"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the student"
+        },
+        "overallProgress": {
+          "type": "integer",
+          "description": "Percentage of text sections viewed"
+        },
+        "completedChaptersCount": {
+          "type": "integer",
+          "description": "Number of completed chapters"
+        },
+        "averageQuizScore": {
+          "type": "number",
+          "description": "Average percentage correct across chapter quizzes"
+        },
+        "examScore": {
+          "type": "integer",
+          "description": "Score out of 10 achieved in the mock exam"
+        },
+        "passedExam": {
+          "type": "boolean",
+          "description": "Whether the student passed the overall mock exam"
+        },
+        "certificateIssued": {
+          "type": "boolean",
+          "description": "Whether the certificate has been emitted"
+        },
+        "validationCode": {
+          "type": "string",
+          "description": "A unique tamper-proof hexadecimal verification code for the student's certificate"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp indicating when this student record was last modified"
+        }
+      },
+      "required": ["name", "overallProgress", "completedChaptersCount", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/student_progress/{progressId}": {
+      "schema": "StudentProgress",
+      "description": "Collects real progress tracking logs and certification events for classroom analysis and Google Drive sync."
+    }
+  }
+}

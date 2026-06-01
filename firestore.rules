@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Catch-all default deny for security hardening
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /student_progress/{progressId} {
+      // Anyone can fetch their own tracking record by checking single get
+      allow get: if isValidId(progressId);
+      
+      // Allow writes with strict validation schemas
+      allow create, update: if isValidId(progressId) 
+        && isValidStudentProgress(request.resource.data);
+        
+      // Restrict collection-wide listing to the teacher's verified email only
+      allow list: if request.auth != null 
+        && request.auth.token.email == "redmi7proelis@gmail.com" 
+        && request.auth.token.email_verified == true;
+    }
+
+    // Identifiers security validation helper
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Type checking, keys, and boundary rules for student records
+    function isValidStudentProgress(data) {
+      return data.keys().hasAll(['id', 'name', 'overallProgress', 'completedChaptersCount', 'averageQuizScore', 'examScore', 'passedExam', 'certificateIssued', 'validationCode', 'updatedAt'])
+        && data.keys().size() == 10
+        && data.id is string && data.id.size() <= 128
+        && data.name is string && data.name.size() <= 200
+        && data.overallProgress is int && data.overallProgress >= 0 && data.overallProgress <= 100
+        && data.completedChaptersCount is int && data.completedChaptersCount >= 0 && data.completedChaptersCount <= 8
+        && data.averageQuizScore is number
+        && (data.examScore == null || (data.examScore is int && data.examScore >= 0 && data.examScore <= 10))
+        && data.passedExam is bool
+        && data.certificateIssued is bool
+        && data.validationCode is string && data.validationCode.size() <= 64
+        && data.updatedAt is string && data.updatedAt.size() <= 50;
+    }
+  }
+}

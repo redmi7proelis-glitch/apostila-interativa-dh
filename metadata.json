@@ -1,0 +1,6 @@
+{
+  "name": "Apostila Interativa de Direitos Humanos",
+  "description": "Uma apostila interativa e moderna para estudos da disciplina de Direitos Humanos, com 8 capítulos, leituras dinâmicas, flashcards, simulados e controle de progresso.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
